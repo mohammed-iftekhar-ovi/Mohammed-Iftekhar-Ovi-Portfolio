@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iftekhar Ovi Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400&display=swap');
+        
+        :root {
+            --glow-color: rgba(14, 165, 233, 0.4); /* Subtle glow for light mode */
+            --background-color: #f8fafc; /* slate-50 */
+            --grid-line-color: rgba(51, 65, 85, 0.1); /* slate-700 */
+        }
+
+        html.dark {
+            --glow-color: rgba(14, 165, 233, 0.7); /* Reduced glow for dark mode */
+            --background-color: #020617; /* slate-950 */
+            --grid-line-color: rgba(14, 165, 233, 0.1);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-color);
+            transition: background-color 0.3s ease-in-out;
+        }
+        
+        h1, h2, h3, .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .hero-glow {
+            text-shadow: 0 0 15px var(--glow-color);
+            transition: text-shadow 0.3s ease-in-out;
+        }
+
+        /* Subtle background grid */
+        .background-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+            background-size: 4rem 4rem;
+            mask-image: radial-gradient(ellipse 80% 50% at 50% 50%, black 40%, transparent 100%);
+            transition: background-image 0.3s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 1rem 0rem var(--glow-color);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 2.5rem 0.5rem var(--glow-color);
+            }
+        }
+        
+        .animate-pulse-glow {
+            animation: pulse 4s infinite ease-in-out;
+        }
+
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            opacity: 0; /* Start hidden */
+            animation: fade-in-up 0.8s ease-out forwards;
+        }
+        
+        /* New character reveal animation */
+        @keyframes char-reveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.8) skewX(-15deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1) skewX(0);
+            }
+        }
+        .animate-char-reveal {
+            display: inline-block; /* Needed for transform */
+            opacity: 0;
+            animation: char-reveal 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        /* Chat Widget Animations */
+        @keyframes slide-in-bottom {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-in-bottom {
+            animation: slide-in-bottom 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .animate-fade-in {
+            animation: fade-in 0.3s ease-out forwards;
+        }
+
+
+    </style>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          // You can extend your theme here if needed
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/bundle.js"></script>
+</body>
+</html>
